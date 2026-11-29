@@ -7,6 +7,8 @@ import sys
 import pymupdf
 import requests
 
+from fixedsize_chunk import chunk_pages_fixed_size, display_chunks
+from semantic_chunk import chunk_pages_semantic, display_semantic_chunks
 from statsoffile import display_pages_dataframe, display_pages_stats
 
 # Windows consoles default to cp1252, which can't print many PDF characters.
@@ -71,13 +73,22 @@ def main():
     #print(f"display pages and texts:")
     #display_pages_andtext(pages_and_texts)
 
-    print(f"[INFO] Total pages: {len(pages_and_texts)}")
-    print("\n=== pages_and_texts DataFrame ===")
-    display_pages_dataframe(pages_and_texts,rows=1208)
+  #  print(f"[INFO] Total pages: {len(pages_and_texts)}")
+  #  print("\n=== pages_and_texts DataFrame ===")
+    #display_pages_dataframe(pages_and_texts,rows=1208)
     
-    print("\n=== pages_and_texts stats ===")
-    display_pages_stats(pages_and_texts)
-  
+   # print("\n=== pages_and_texts stats ===")
+   # display_pages_stats(pages_and_texts)
+
+   # print("\n=== fixed-size chunks ===")
+   # chunks = chunk_pages_fixed_size(pages_and_texts, chunk_size=500, chunk_overlap=50)
+   # display_chunks(chunks, limit=None)
+
+    print("\n=== semantic chunks (all-MiniLM-L6-v2) ===")
+    semantic_chunks = chunk_pages_semantic(pages_and_texts, similarity_threshold=0.3,
+                                           min_chunk_chars=300, max_chunk_chars=1000)
+    display_semantic_chunks(semantic_chunks, limit=None)
+
    
 
 
